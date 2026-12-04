@@ -1,0 +1,53 @@
+name: Publicar
+
+on:
+  schedule:
+    # Cada 30 minutos, en el minuto 7 y el 37. GitHub interpreta el cron en UTC.
+    # En zonas con diferencia de horas enteras, el minuto local coincide.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo mostrar qué publicaría, sin escribir ni publicar"
+        type: boolean
+        default: true
+      revisar:
+        description: "Pedir sugerencias de Grok para filas aún no aprobadas (no publica)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch' || vars.PUBLICAR_ACTIVO == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Publicar
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          CM_MARCAS: ${{ secrets.CM_MARCAS }}
+          ALERTAS_WEBHOOK_URL: ${{ secrets.ALERTAS_WEBHOOK_URL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_HABILITADO: ${{ vars.GROK_HABILITADO }}
+        run: |
+          if [ "${{ inputs.revisar }}" = "true" ]; then
+            python publicar.py --revisar
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python publicar.py --dry-run
+          else
+            python publicar.py
+          fi

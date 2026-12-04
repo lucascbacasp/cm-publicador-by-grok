@@ -1,0 +1,29 @@
+name: Métricas
+
+on:
+  schedule:
+    # 02:17 UTC todos los días. Con America/Argentina/Buenos_Aires (UTC−3, sin horario de verano) son las 23:17.
+    # Si cambiás de zona, mové esta hora: GitHub siempre evalúa el cron en UTC.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Registrar métricas
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CM_MARCAS: ${{ secrets.CM_MARCAS }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_HABILITADO: ${{ vars.GROK_HABILITADO }}
+        run: python metricas.py
