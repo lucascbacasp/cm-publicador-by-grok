@@ -1,0 +1,54 @@
+{
+  "timezone": "America/Argentina/Buenos_Aires",
+  "graph_version": "v26.0",
+  "ventana_horas": 3,
+  "max_intentos": 3,
+  "lock_minutos": 30,
+  "bucket": "cm-media",
+  "valor_aprobado": "Aprobado",
+  "omitir_si_contiene": ["colab"],
+  "estados_publicables": ["Generado (a revisar)", "Aprobado"],
+  "alertas": {
+    "habilitadas": false,
+    "webhook_env": "ALERTAS_WEBHOOK_URL"
+  },
+  "grok": {
+    "habilitado": false,
+    "modelo": "grok-4.7",
+    "api_base": "https://api.x.ai/v1",
+    "revisar_copys": true,
+    "resumen_metricas": true
+  },
+  "columnas": {
+    "fecha": "Fecha",
+    "hora": "Hora",
+    "redes": "Redes",
+    "formato": "Formato",
+    "pilar": "Pilar",
+    "pieza": "Pieza",
+    "gancho": "Gancho",
+    "copy_ig": "Copy IG",
+    "copy_fb": "Copy FB",
+    "estado": "Estado",
+    "drive": "Drive",
+    "aprobacion_dueno": "Aprobado",
+    "id_ig": "ID Instagram",
+    "id_fb": "ID Facebook",
+    "publicado": "Publicado",
+    "link": "Link",
+    "log": "Log",
+    "sugerencia_grok": "Sugerencia Grok"
+  },
+  "marcas": [
+    {
+      "id": "ejemplo",
+      "nombre": "Marca de ejemplo",
+      "sheet_id": "${SHEET_ID_EJEMPLO}",
+      "pestanas": [{"nombre": "Programación", "anio": 2026}],
+      "pestana_resultados": "Resultados",
+      "page_token": "${META_PAGE_TOKEN_EJEMPLO}",
+      "page_id": "${FB_PAGE_ID_EJEMPLO}",
+      "ig_user_id": "${IG_USER_ID_EJEMPLO}"
+    }
+  ]
+}

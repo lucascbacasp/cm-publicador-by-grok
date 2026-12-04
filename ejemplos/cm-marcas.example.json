@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ejemplo",
+    "nombre": "Marca de ejemplo",
+    "sheet_id": "REEMPLAZAR_ID_DE_LA_PLANILLA",
+    "page_token": "REEMPLAZAR_TOKEN_DE_PAGINA",
+    "page_id": "REEMPLAZAR_ID_DE_PAGINA",
+    "ig_user_id": "REEMPLAZAR_IG_USER_ID",
+    "timezone": "America/Argentina/Buenos_Aires",
+    "pestana_resultados": "Resultados",
+    "pestanas": [{"nombre": "Programación", "anio": 2026}]
+  },
+  {
+    "id": "otra",
+    "nombre": "Otra marca",
+    "sheet_id": "REEMPLAZAR_ID_DE_LA_OTRA_PLANILLA",
+    "page_token": "REEMPLAZAR_TOKEN_DE_LA_OTRA_PAGINA",
+    "page_id": "REEMPLAZAR_ID_DE_LA_OTRA_PAGINA",
+    "ig_user_id": "REEMPLAZAR_IG_USER_ID_OTRA",
+    "pestana_resultados": "Resultados",
+    "pestanas": [{"nombre": "Programación", "anio": 2026}]
+  }
+]
